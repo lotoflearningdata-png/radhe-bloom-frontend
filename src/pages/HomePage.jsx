@@ -349,7 +349,7 @@ export default function HomePage() {
                 initial="hidden" whileInView="visible" viewport={{ once: true }}
                 variants={{ hidden: {}, visible: { transition: { staggerChildren: 0.12, delayChildren: 0.1 } } }}>
                 <h2 className="font-display text-5xl md:text-6xl text-white leading-none mb-1 flex flex-wrap gap-x-3 justify-center md:justify-start">
-                  {['The', 'Diwali'].map((word) => (
+                  {['The', 'Christmas'].map((word) => (
                     <motion.span key={word} className="inline-block"
                       variants={{ hidden: { opacity: 0, y: 28 }, visible: { opacity: 1, y: 0, transition: { duration: 0.55, ease: [0.22, 1, 0.36, 1] } } }}>
                       {word}
