@@ -18,8 +18,8 @@ const FEATURES = [
 ]
 
 // Diwali poster: wide banner for desktop/tablet, portrait version for phones
-const HERO_PHOTO        = 'https://res.cloudinary.com/dayndbxgi/image/upload/q_auto,f_auto/v1792072243/radhe_bloom_diwali_1920x600_fspdnr.jpg'
-const HERO_PHOTO_MOBILE = 'https://res.cloudinary.com/dayndbxgi/image/upload/q_auto,f_auto/v1792072243/radhe_bloom_diwali_1080x1350_amvpix.jpg'
+const HERO_PHOTO        = 'https://res.cloudinary.com/dayndbxgi/image/upload/q_auto,f_auto/v1797089480/Gemini_Generated_Image_vhy0kivhy0kivhy0_oaesj5.png'
+const HERO_PHOTO_MOBILE = 'https://res.cloudinary.com/dayndbxgi/image/upload/q_auto,f_auto/v1797089738/Gemini_Generated_Image_ovmoeyovmoeyovmo_dltpxv.png'
 // Season-special medallion fallback: the bottle-and-diyas part of the portrait poster
 const SEASON_FALLBACK_IMG = 'https://res.cloudinary.com/dayndbxgi/image/upload/c_crop,x_160,y_560,w_720,h_720/c_fill,w_500,h_500/f_auto,q_auto/v1792072243/radhe_bloom_diwali_1080x1350_amvpix.jpg'
 
