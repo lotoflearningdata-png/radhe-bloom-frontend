@@ -20,8 +20,9 @@ const FEATURES = [
 // Diwali poster: wide banner for desktop/tablet, portrait version for phones
 const HERO_PHOTO        = 'https://res.cloudinary.com/dayndbxgi/image/upload/q_auto,f_auto/v1797089480/Gemini_Generated_Image_vhy0kivhy0kivhy0_oaesj5.png'
 const HERO_PHOTO_MOBILE = 'https://res.cloudinary.com/dayndbxgi/image/upload/q_auto,f_auto/v1797089738/Gemini_Generated_Image_ovmoeyovmoeyovmo_dltpxv.png'
-// Season-special medallion fallback: the bottle-and-diyas part of the portrait poster
-const SEASON_FALLBACK_IMG = 'https://res.cloudinary.com/dayndbxgi/image/upload/c_crop,x_160,y_560,w_720,h_720/c_fill,w_500,h_500/f_auto,q_auto/v1792072243/radhe_bloom_diwali_1080x1350_amvpix.jpg'
+// Season-special medallion fallback: a Christmas Collection piece, used only if
+// the settings pin and the category lookup both fail
+const SEASON_FALLBACK_IMG = 'https://res.cloudinary.com/dayndbxgi/image/upload/c_fill,w_500,h_500/f_auto,q_auto/v1797079030/WhatsApp_Image_2026-12-12_at_6.05.55_PM_qchpxo.jpg'
 
 const SLIDES = [
   // Poster slide — the image carries its own text, so no heading is overlaid
@@ -105,13 +106,13 @@ export default function HomePage() {
       .then(r => { setNewArr(sortProductsByImage(r.data.products || [])); setLoading(false) })
       .catch(() => setLoading(false))
     // Medallion: photo pinned in admin settings, else the best photo from the
-    // "Diwali Collection" category, else a crop of the Diwali poster
-    const pickFromCategory = () => axios.get('/api/products?category=diwali-collection&limit=8')
+    // "Christmas Collection" category, else the hard-coded fallback
+    const pickFromCategory = () => axios.get('/api/products?category=christmas-collection&limit=8')
       .then(r => setSeasonImg(thumbUrl(bestProductImage(r.data.products || []), 500) || SEASON_FALLBACK_IMG))
       .catch(() => setSeasonImg(SEASON_FALLBACK_IMG))
     axios.get('/api/settings')
       .then(r => {
-        const pinned = r.data.settings?.diwaliHeroImage
+        const pinned = r.data.settings?.christmasHeroImage
         if (pinned) setSeasonImg(thumbUrl(pinned, 500))
         else pickFromCategory()
       })
@@ -311,7 +312,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ── SEASON SPECIAL: DIWALI ── */}
+      {/* ── SEASON SPECIAL: CHRISTMAS ── */}
       <section ref={seasonRef} className="relative min-h-[65vh] flex items-center overflow-hidden bg-devotion-dark">
         {/* Rich festive gradient */}
         <div className="absolute inset-0 bg-gradient-to-br from-devotion-dark via-[#4a2f12] to-devotion-dark" />
@@ -323,7 +324,7 @@ export default function HomePage() {
 
         {/* Drifting festive petals — parallax layer, moves fastest on scroll */}
         <motion.div style={{ y: seasonPetalsY }} className="absolute inset-0 pointer-events-none">
-          {['🌺','🪔','✨','🌸'].map((p, i) => (
+          {['🎄','⭐','✨','❄️'].map((p, i) => (
             <motion.span key={i}
               className="absolute text-2xl opacity-30 select-none"
               style={{ left: `${12 + i * 24}%`, top: '-5%' }}
@@ -365,10 +366,10 @@ export default function HomePage() {
               </motion.div>
 
               <p className="text-cream-200 text-base md:text-lg leading-relaxed mb-8 max-w-lg">
-                From Laxmi-Ganesh idols and decorative diyas to divine room fragrances and festive gift sets — each piece is hand-picked to fill your home with light, fragrance and Maa Laxmi's blessings this Diwali.
+                From twinkling fairy lights and hand-poured candles to festive wall hangings, torans and curated gift sets — each piece is hand-picked to fill your home with warmth, fragrance and Christmas cheer.
               </p>
               <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.96 }} className="inline-block">
-                <Link to="/shop/diwali-collection" className="btn-primary text-base px-8 py-4 relative overflow-hidden">
+                <Link to="/shop/christmas-collection" className="btn-primary text-base px-8 py-4 relative overflow-hidden">
                   <span className="relative z-10 inline-flex items-center gap-2">
                     Explore Collection <ArrowRight size={18} />
                   </span>
@@ -421,7 +422,7 @@ export default function HomePage() {
                     <motion.img
                       key={seasonImg}
                       src={seasonImg}
-                      alt="Diwali Collection"
+                      alt="Christmas Collection"
                       initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.5 }}
                       className="w-full h-full object-cover"
                     />
@@ -432,7 +433,7 @@ export default function HomePage() {
                 <motion.span className="absolute -bottom-2 -right-2 text-4xl drop-shadow-lg"
                   animate={{ rotate: [0, -12, 12, 0] }}
                   transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}>
-                  🪔
+                  🎄
                 </motion.span>
                 <motion.div className="absolute -top-3 -left-3 bg-white rounded-full px-3 py-1.5 shadow-lg"
                   animate={{ y: [0, 6, 0] }}

@@ -20,7 +20,7 @@ ReactDOM.createRoot(document.getElementById('root')).render(
             border: '1px solid #ffdba3',
             fontFamily: 'Lato, sans-serif',
           },
-          success: { iconTheme: { primary: '#EDE8D0', secondary: '#fff' } },
+          success: { iconTheme: { primary: '#e0d28f', secondary: '#fff' } },
         }}
       />
     </BrowserRouter>
